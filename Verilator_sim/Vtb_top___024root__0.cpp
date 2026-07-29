@@ -56,6 +56,22 @@ VlCoroutine Vtb_top___024root___eval_initial__TOP__Vtiming__1(Vtb_top___024root*
     __Vtask_tb_top__DOT__write__2__a = 0;
     CData/*6:0*/ __Vtask_tb_top__DOT__read__3__a;
     __Vtask_tb_top__DOT__read__3__a = 0;
+    IData/*31:0*/ __Vtask_tb_top__DOT____VStdrand_h59777c21__0__5__Vfuncout;
+    __Vtask_tb_top__DOT____VStdrand_h59777c21__0__5__Vfuncout = 0;
+    CData/*7:0*/ __Vtask_tb_top__DOT__write__6__d;
+    __Vtask_tb_top__DOT__write__6__d = 0;
+    CData/*6:0*/ __Vtask_tb_top__DOT__write__6__a;
+    __Vtask_tb_top__DOT__write__6__a = 0;
+    CData/*6:0*/ __Vtask_tb_top__DOT__read__7__a;
+    __Vtask_tb_top__DOT__read__7__a = 0;
+    IData/*31:0*/ __Vtask_tb_top__DOT____VStdrand_h59777c21__0__9__Vfuncout;
+    __Vtask_tb_top__DOT____VStdrand_h59777c21__0__9__Vfuncout = 0;
+    CData/*7:0*/ __Vtask_tb_top__DOT__write__10__d;
+    __Vtask_tb_top__DOT__write__10__d = 0;
+    CData/*6:0*/ __Vtask_tb_top__DOT__write__10__a;
+    __Vtask_tb_top__DOT__write__10__a = 0;
+    CData/*6:0*/ __Vtask_tb_top__DOT__read__11__a;
+    __Vtask_tb_top__DOT__read__11__a = 0;
     // Body
     vlSelfRef.tb_top__DOT__rst = 1U;
     vlSymsp->_vm_contextp__->dumpfile("image.vcd"s);
@@ -66,13 +82,11 @@ VlCoroutine Vtb_top___024root___eval_initial__TOP__Vtiming__1(Vtb_top___024root*
                                                          nullptr, 
                                                          "@(negedge tb_top.clk)", 
                                                          "testbench/tb_top.sv", 
-                                                         76);
+                                                         75);
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
     vlSelfRef.tb_top__DOT__rst = 0U;
     vlSelfRef.tb_top__DOT__check__Vstatic__a = 0x0fU;
     vlSelfRef.__VnoInFunc_tb_top__DOT____VStdrand_h59777c21__0(vlSymsp, vlSelfRef.tb_top__DOT__check__Vstatic__d, __Vtask_tb_top__DOT____VStdrand_h59777c21__0__1__Vfuncout);
-    VL_WRITEF_NX("address = %b\ndata = %b\n",2, '#',7,vlSelfRef.tb_top__DOT__check__Vstatic__a
-                 , '#',8,(IData)(vlSelfRef.tb_top__DOT__check__Vstatic__d));
     __Vtask_tb_top__DOT__write__2__a = vlSelfRef.tb_top__DOT__check__Vstatic__a;
     __Vtask_tb_top__DOT__write__2__d = vlSelfRef.tb_top__DOT__check__Vstatic__d;
     vlSelfRef.tb_top__DOT__write__Vstatic__d = __Vtask_tb_top__DOT__write__2__d;
@@ -137,7 +151,151 @@ VlCoroutine Vtb_top___024root___eval_initial__TOP__Vtiming__1(Vtb_top___024root*
     }
     VL_WRITEF_NX("\n output from slave to master = %b\n",1
                  , '#',8,vlSelfRef.tb_top__DOT__out_data);
-    VL_FINISH_MT("testbench/tb_top.sv", 83, "");
+    co_await vlSelfRef.__VdlySched.delay(0x0000000000004e20ULL, 
+                                         nullptr, "testbench/tb_top.sv", 
+                                         66);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    vlSelfRef.tb_top__DOT__check__Vstatic__a = 0x0fU;
+    vlSelfRef.__VnoInFunc_tb_top__DOT____VStdrand_h59777c21__0(vlSymsp, vlSelfRef.tb_top__DOT__check__Vstatic__d, __Vtask_tb_top__DOT____VStdrand_h59777c21__0__5__Vfuncout);
+    __Vtask_tb_top__DOT__write__6__a = vlSelfRef.tb_top__DOT__check__Vstatic__a;
+    __Vtask_tb_top__DOT__write__6__d = vlSelfRef.tb_top__DOT__check__Vstatic__d;
+    vlSelfRef.tb_top__DOT__write__Vstatic__d = __Vtask_tb_top__DOT__write__6__d;
+    vlSelfRef.tb_top__DOT__write__Vstatic__a = __Vtask_tb_top__DOT__write__6__a;
+    VL_WRITEF_NX("========================= WRITING =========================",0);
+    vlSelfRef.tb_top__DOT__data = vlSelfRef.tb_top__DOT__write__Vstatic__d;
+    vlSelfRef.tb_top__DOT__addr = vlSelfRef.tb_top__DOT__write__Vstatic__a;
+    vlSelfRef.tb_top__DOT__rw = 0U;
+    vlSelfRef.tb_top__DOT__start = 1U;
+    while ((1U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h72bca950__0(vlSelf, 
+                                                      "@( (3'h1 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h72bca950__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h1 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             36);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    co_await vlSelfRef.__VdlySched.delay(0x00000000000003e8ULL, 
+                                         nullptr, "testbench/tb_top.sv", 
+                                         37);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    vlSelfRef.tb_top__DOT__start = 0U;
+    while ((0U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h732217d5__0(vlSelf, 
+                                                      "@( (3'h0 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h732217d5__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h0 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             39);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    VL_WRITEF_NX("\n wrote data: %b to slave\n",1, '#',8,vlSelfRef.tb_top__DOT__DUT__DOT__slave__DOT__data_reg);
+    __Vtask_tb_top__DOT__read__7__a = vlSelfRef.tb_top__DOT__check__Vstatic__a;
+    vlSelfRef.tb_top__DOT__read__Vstatic__a = __Vtask_tb_top__DOT__read__7__a;
+    VL_WRITEF_NX("========================= READING =========================",0);
+    vlSelfRef.tb_top__DOT__addr = vlSelfRef.tb_top__DOT__read__Vstatic__a;
+    vlSelfRef.tb_top__DOT__rw = 1U;
+    vlSelfRef.tb_top__DOT__start = 1U;
+    while ((1U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h72bca950__0(vlSelf, 
+                                                      "@( (3'h1 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h72bca950__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h1 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             53);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    vlSelfRef.tb_top__DOT__start = 0U;
+    while ((0U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h732217d5__0(vlSelf, 
+                                                      "@( (3'h0 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h732217d5__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h0 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             55);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    VL_WRITEF_NX("\n output from slave to master = %b\n",1
+                 , '#',8,vlSelfRef.tb_top__DOT__out_data);
+    co_await vlSelfRef.__VdlySched.delay(0x0000000000004e20ULL, 
+                                         nullptr, "testbench/tb_top.sv", 
+                                         66);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    vlSelfRef.tb_top__DOT__check__Vstatic__a = 0x0fU;
+    vlSelfRef.__VnoInFunc_tb_top__DOT____VStdrand_h59777c21__0(vlSymsp, vlSelfRef.tb_top__DOT__check__Vstatic__d, __Vtask_tb_top__DOT____VStdrand_h59777c21__0__9__Vfuncout);
+    __Vtask_tb_top__DOT__write__10__a = vlSelfRef.tb_top__DOT__check__Vstatic__a;
+    __Vtask_tb_top__DOT__write__10__d = vlSelfRef.tb_top__DOT__check__Vstatic__d;
+    vlSelfRef.tb_top__DOT__write__Vstatic__d = __Vtask_tb_top__DOT__write__10__d;
+    vlSelfRef.tb_top__DOT__write__Vstatic__a = __Vtask_tb_top__DOT__write__10__a;
+    VL_WRITEF_NX("========================= WRITING =========================",0);
+    vlSelfRef.tb_top__DOT__data = vlSelfRef.tb_top__DOT__write__Vstatic__d;
+    vlSelfRef.tb_top__DOT__addr = vlSelfRef.tb_top__DOT__write__Vstatic__a;
+    vlSelfRef.tb_top__DOT__rw = 0U;
+    vlSelfRef.tb_top__DOT__start = 1U;
+    while ((1U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h72bca950__0(vlSelf, 
+                                                      "@( (3'h1 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h72bca950__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h1 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             36);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    co_await vlSelfRef.__VdlySched.delay(0x00000000000003e8ULL, 
+                                         nullptr, "testbench/tb_top.sv", 
+                                         37);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    vlSelfRef.tb_top__DOT__start = 0U;
+    while ((0U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h732217d5__0(vlSelf, 
+                                                      "@( (3'h0 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h732217d5__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h0 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             39);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    VL_WRITEF_NX("\n wrote data: %b to slave\n",1, '#',8,vlSelfRef.tb_top__DOT__DUT__DOT__slave__DOT__data_reg);
+    __Vtask_tb_top__DOT__read__11__a = vlSelfRef.tb_top__DOT__check__Vstatic__a;
+    vlSelfRef.tb_top__DOT__read__Vstatic__a = __Vtask_tb_top__DOT__read__11__a;
+    VL_WRITEF_NX("========================= READING =========================",0);
+    vlSelfRef.tb_top__DOT__addr = vlSelfRef.tb_top__DOT__read__Vstatic__a;
+    vlSelfRef.tb_top__DOT__rw = 1U;
+    vlSelfRef.tb_top__DOT__start = 1U;
+    while ((1U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h72bca950__0(vlSelf, 
+                                                      "@( (3'h1 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h72bca950__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h1 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             53);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    vlSelfRef.tb_top__DOT__start = 0U;
+    while ((0U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+        Vtb_top___024root____VbeforeTrig_h732217d5__0(vlSelf, 
+                                                      "@( (3'h0 == tb_top.DUT.master.state))");
+        co_await vlSelfRef.__VtrigSched_h732217d5__0.trigger(1U, 
+                                                             nullptr, 
+                                                             "@( (3'h0 == tb_top.DUT.master.state))", 
+                                                             "testbench/tb_top.sv", 
+                                                             55);
+        vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    }
+    VL_WRITEF_NX("\n output from slave to master = %b\n",1
+                 , '#',8,vlSelfRef.tb_top__DOT__out_data);
+    co_await vlSelfRef.__VdlySched.delay(0x0000000000004e20ULL, 
+                                         nullptr, "testbench/tb_top.sv", 
+                                         66);
+    vlSelfRef.__Vm_traceActivity[2U] = 1U;
+    VL_FINISH_MT("testbench/tb_top.sv", 80, "");
     vlSelfRef.__Vm_traceActivity[2U] = 1U;
     co_return;
 }
@@ -307,6 +465,10 @@ void Vtb_top___024root___nba_sequent__TOP__0(Vtb_top___024root* vlSelf) {
         if ((2U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
             __Vdly__tb_top__DOT__DUT__DOT__master__DOT__addr_count = 0U;
             __VdlyMask__tb_top__DOT__DUT__DOT__master__DOT__addr_count = 0x0fU;
+        }
+        if ((0U == (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
+            __Vdly__tb_top__DOT__DUT__DOT__master__DOT__data_count = 0U;
+            __VdlyMask__tb_top__DOT__DUT__DOT__master__DOT__data_count = 7U;
         }
         if ((4U != (IData)(vlSelfRef.tb_top__DOT__DUT__DOT__master__DOT__state))) {
             __Vdly__tb_top__DOT__DUT__DOT__master__DOT__data_count = 0U;
@@ -770,6 +932,10 @@ void Vtb_top___024root____VbeforeTrig_h72bca950__0(Vtb_top___024root* vlSelf, co
     if ((8ULL & __VTmp[0U])) {
         vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h72bca950__0.ready(__VeventDescription);
     }
     vlSelfRef.__VactTriggeredAcc[0U] = (vlSelfRef.__VactTriggeredAcc[0U] 
                                         | __VTmp[0U]);
@@ -790,6 +956,10 @@ void Vtb_top___024root____VbeforeTrig_h732217d5__0(Vtb_top___024root* vlSelf, co
                                   << 4U)));
     vlSelfRef.__Vtrigprevexpr_hf314c3c0__1 = __Vtrigprevexpr_hf314c3c0__0;
     if ((0x0000000000000010ULL & __VTmp[0U])) {
+        vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
+        vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
         vlSelfRef.__VtrigSched_h732217d5__0.ready(__VeventDescription);
     }

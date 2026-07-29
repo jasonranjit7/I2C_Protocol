@@ -11,7 +11,7 @@ Vtb_top__Syms::Vtb_top__Syms(VerilatedContext* contextp, const char* namep, Vtb_
     , TOP{this, namep}
 {
     // Check resources
-    Verilated::stackCheck(488);
+    Verilated::stackCheck(606);
     // Setup sub module instances
     TOP__std.ctor(this, "std");
     TOP__tb_top__DOT__DUT__DOT__i2c_bus.ctor(this, "tb_top.DUT.i2c_bus");

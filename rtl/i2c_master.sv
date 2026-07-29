@@ -1,6 +1,3 @@
-`include "typedefs.sv"
-`include "clk_divider.sv"
-`include "edge_detector.sv"
 module I2C_master(input logic rw,
                   input logic [6:0] addr,
                   input logic [7:0] data,
@@ -48,6 +45,8 @@ module I2C_master(input logic rw,
       data_count<='0;
     end
     else begin
+      if(state==IDLE)
+        data_count<=3'd0;
       if(state!=DATA)
         data_count<='0;
       if(state!=ADDR)
@@ -103,7 +102,7 @@ module I2C_master(input logic rw,
         end
       end
       DATA: begin
-        if(SCL_f && data_count==4'd7)
+        if(SCL_f && data_count==3'd7)
           nxt_state = ACK_DATA;
         else
           nxt_state = DATA;
@@ -122,6 +121,7 @@ module I2C_master(input logic rw,
           nxt_state = IDLE;
         end
       end
+      default: nxt_state = IDLE;
     endcase
   end
   
@@ -140,7 +140,7 @@ module I2C_master(input logic rw,
       s_data<=0;
     else if(!rw && state == ACK && SCL_f)
       s_data <= data;
-    else if(!rw && data_count<8 && state==DATA && SCL_f) begin
+    else if(!rw && data_count<3'd7 && state==DATA && SCL_f) begin
       //$display("data count = %b",data_count);
       s_data <= {s_data[6:0], 1'b0};
     end
@@ -150,8 +150,9 @@ module I2C_master(input logic rw,
   always_ff@(posedge mbus.clk) begin
     if(mbus.rst)
       addr_frame <= '0;
-    else if(state==START)
+    else if(state==START) begin
       addr_frame <= {addr,rw};
+    end
     else if(state == ADDR && SCL_f)
       addr_frame <= {addr_frame[6:0],1'b0};
   end
@@ -170,16 +171,16 @@ module I2C_master(input logic rw,
           mbus.SDA_m = s_data[7];
       end
       ACK_DATA: begin
-        if(rw)
-          mbus.SDA_m = 1'b0;
-        else
-          mbus.SDA_m = 1'b1;
+        mbus.SDA_m = 1'b1;
       end
       STOP: begin
         if(mbus.SCL)
           mbus.SDA_m = 1'b1;
         else
           mbus.SDA_m = 1'b0;
+      end
+      default: begin
+        mbus.SDA_m = 1'b1;
       end
     endcase
   end 

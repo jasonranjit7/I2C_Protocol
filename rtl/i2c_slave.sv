@@ -168,8 +168,8 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
       default: nxt_state = S_IDLE;
           
     endcase
-    
   end
+  
   
   //output
   always_comb begin
@@ -179,6 +179,7 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
       S_ACK_ADDR: sbus.SDA_s = 1'b0;
       S_ACK_WRITE: sbus.SDA_s = 1'b0;
       S_DATA_TX: sbus.SDA_s = data_reg[7];
+      default: sbus.SDA_s = 1'b1;
     endcase
   end
         

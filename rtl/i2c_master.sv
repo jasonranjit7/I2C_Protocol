@@ -40,7 +40,8 @@ module I2C_master(input logic rw,
   end
   
   //bit counter
-  logic [3:0] addr_count,data_count;
+  logic [3:0] addr_count;
+  logic [2:0] data_count;
   always_ff@(posedge mbus.clk) begin
     if(mbus.rst) begin
       addr_count<='0;
@@ -83,16 +84,18 @@ module I2C_master(input logic rw,
       end
       ADDR: begin
         if(SCL_f && addr_count==4'd7) begin
-          //$display("s_data = %b", addr_frame);
+          //$display("addr_frame = %b, count  = %0d", addr_frame, addr_count);
           nxt_state = ACK;
         end
         else begin
-          //$display("addr_frame = %b", addr_frame);
+          if(SCL_f)
+            //$display("addr_frame = %b, count  = %0d", addr_frame, addr_count);
           nxt_state = ADDR;
         end
       end
       ACK: begin
         if(SCL_f) begin
+          //$display("addr_frame = %b, count  = %0d", addr_frame, addr_count);
           if(!mbus.SDA)
           nxt_state = DATA;
         else
@@ -111,6 +114,7 @@ module I2C_master(input logic rw,
             nxt_state = START; //repeated start
           else 
             nxt_state = STOP;
+          
         end
       end
       STOP: begin
@@ -136,8 +140,10 @@ module I2C_master(input logic rw,
       s_data<=0;
     else if(!rw && state == ACK && SCL_f)
       s_data <= data;
-    else if(!rw && state == DATA && SCL_f)
+    else if(!rw && data_count<8 && state==DATA && SCL_f) begin
+      //$display("data count = %b",data_count);
       s_data <= {s_data[6:0], 1'b0};
+    end
   end
   
   //addr frame
@@ -170,7 +176,7 @@ module I2C_master(input logic rw,
           mbus.SDA_m = 1'b1;
       end
       STOP: begin
-        if(SCL_r)
+        if(mbus.SCL)
           mbus.SDA_m = 1'b1;
         else
           mbus.SDA_m = 1'b0;

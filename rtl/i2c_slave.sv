@@ -40,7 +40,8 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
   end
   
   //bit counter
-  logic [3:0] addr_count,data_count;
+  logic [3:0] addr_count;
+  logic [2:0] data_count;
   always_ff@(posedge sbus.clk) begin
     if(sbus.rst) begin
       addr_count<='0;
@@ -62,21 +63,28 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
     end
   end
   
-  logic [7:0] addr_reg, data_reg;
+  logic [7:0] addr_reg, data_reg,shift_reg;
   always_ff@(posedge sbus.clk) begin
     if(sbus.rst) begin
       addr_reg<='0;
       data_reg<='0;
       rw <= 1'b0;
+      shift_reg<='0;
     end
     else begin
       if(SCL_r) begin
         if(state == S_ADDR) begin
           addr_reg<={addr_reg[6:0],sda_sync};
         end
-        if(state==S_DATA_RX) begin
-          data_reg<={data_reg[6:0],sda_sync};
+        // RX Shift Logic
+      	if (state == S_DATA_RX) begin
+          shift_reg <= {shift_reg[6:0], sda_sync};
+
+        // Latch into data_reg ONLY when the full 8th bit (count == 7) arrives
+        if (data_count == 3'd7) begin
+          data_reg <= {shift_reg[6:0], sda_sync};
         end
+      end
         else if(state==S_DATA_TX) begin
           data_reg<={data_reg[6:0],1'b0};
         end
@@ -100,35 +108,57 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
       end
       S_ADDR: begin
         if(SCL_f && addr_count == 8) begin
-          if(addr_reg[7:1] == SLAVE_ADDR)
+          if(addr_reg[7:1] == SLAVE_ADDR) begin
+            //$display("addr_frame = %b, count  = %0d", addr_reg, addr_count);
             nxt_state = S_ACK_ADDR;
+          end
           else begin
             nxt_state = S_IDLE;
           end
         end
+        else begin
+          //$display("addr_frame = %b, count  = %0d", addr_reg, addr_count);
+          nxt_state = S_ADDR;
+        end
       end
       S_ACK_ADDR: begin
         if(SCL_f) begin
-          if(!rw)
+          if(!rw) begin
+            //$display("--write --addr_frame = %b, count  = %0d", addr_reg, addr_count);
             nxt_state = S_DATA_RX;
-          else
+          end
+          else begin
+            //$display("--read --addr_frame = %b, count  = %0d", addr_reg, addr_count);
             nxt_state = S_DATA_TX;
+          end
         end
       end
       S_DATA_RX: begin
         if(SCL_f && data_count ==7)
           nxt_state = S_ACK_WRITE;
+        else begin
+          //$display("data reg = %b, count  = %0d", data_reg, data_count);
+          nxt_state = S_DATA_RX;
+        end
       end
       S_ACK_WRITE: begin
-        if(SCL_f)
-          nxt_state = S_DATA_RX;
+        if(SCL_f) begin
+          //$display("data reg = %b, count  = %0d", data_reg, data_count);
+          nxt_state = S_IDLE;
+        end
       end
       S_DATA_TX: begin
-        if(SCL_f && data_count==7)
+        if(SCL_f && data_count==7) begin
+          //$display("data reg = %b, count  = %0d", data_reg, data_count);
           nxt_state = S_WAIT_ACK;
+        end
+        else begin
+          nxt_state = S_DATA_TX;
+          //$display("data reg = %b, count  = %0d", data_reg, data_count);
+        end
       end
       S_WAIT_ACK: begin
-        if(SCL_r) begin
+        if(SCL_f) begin
           if(!sda_sync)
             nxt_state = S_DATA_TX;
           else
@@ -138,11 +168,6 @@ module I2C_slave #(parameter logic [6:0] SLAVE_ADDR = 7'h0f)
       default: nxt_state = S_IDLE;
           
     endcase
-    
-    if(start_cond)
-      nxt_state = S_ADDR; // repeated start
-    else if(stop_cond)
-      nxt_state = S_IDLE;
     
   end
   
